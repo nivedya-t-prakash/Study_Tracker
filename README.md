@@ -1,27 +1,27 @@
 # Study Tracker
 
-A web application that helps students manage subjects and track their learning progress.
+A full-stack student study tracking application.
+
+## Features
+- Add and delete subjects.
+- Track subject progress using sliders.
+- View overall progress.
+- Input validation.
+- Store data permanently in MySQL.
 
 ## Technologies Used
 - React
 - Vite
+- JavaScript
 - Node.js
 - Express.js
 - MySQL
-- CSS
-
-## Features
-- Add subjects
-- View subjects
-- Update subject progress
-- Delete subjects
-- Store data in MySQL
-- Input validation and error handling
+- HTML and CSS
 
 ## Project Structure
 - `src/` – Frontend
 - `Backend/` – Backend
-- `Backend/server.js` – REST API
+- `Backend/server.js` – API routes
 - `Backend/db.js` – Database connection
 
 ## Database
@@ -31,11 +31,11 @@ Table: `subjects`
 
 | Column | Type |
 |---|---|
-| id | INT (Primary Key, Auto Increment) |
+| id | INT |
 | name | VARCHAR(100) |
 | progress | INT |
 
-## How to Run
+## Setup
 
 ### Backend
 ```bash
@@ -50,7 +50,9 @@ npm install
 npm run dev
 ```
 
-Backend runs on port 5000.
+Create a `.env` file inside Backend with your MySQL password:
+
+`DB_PASSWORD=your_mysql_password`
 
 ## Author
 Nivedya T Prakash
