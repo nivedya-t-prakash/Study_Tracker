@@ -1,16 +1,56 @@
-# React + Vite
+# Study Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application that helps students manage subjects and track their learning progress.
 
-Currently, two official plugins are available:
+## Technologies Used
+- React
+- Vite
+- Node.js
+- Express.js
+- MySQL
+- CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Add subjects
+- View subjects
+- Update subject progress
+- Delete subjects
+- Store data in MySQL
+- Input validation and error handling
 
-## React Compiler
+## Project Structure
+- `src/` – Frontend
+- `Backend/` – Backend
+- `Backend/server.js` – REST API
+- `Backend/db.js` – Database connection
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Database
+Database: `study_tracker`
 
-## Expanding the ESLint configuration
+Table: `subjects`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Column | Type |
+|---|---|
+| id | INT (Primary Key, Auto Increment) |
+| name | VARCHAR(100) |
+| progress | INT |
+
+## How to Run
+
+### Backend
+```bash
+cd Backend
+npm install
+node server.js
+```
+
+### Frontend
+```bash
+npm install
+npm run dev
+```
+
+Backend runs on port 5000.
+
+## Author
+Nivedya T Prakash

@@ -9,7 +9,7 @@ function App() {
         <p>Track your learning, one session at a time.</p>
       </header>
 
-      <SubjectSection />
+      <SubjectSection/>
     </div>
   )
 }

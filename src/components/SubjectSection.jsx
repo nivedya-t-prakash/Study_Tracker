@@ -1,39 +1,53 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 
 function SubjectSection() {
-  const [subjects, setSubjects] = useState([])
+  const [subjects, setSubjects] = useState(() => {
+  const saved = localStorage.getItem('studyTrackerSubjects')
+  return saved ? JSON.parse(saved) : []
+})
   const [newSubject, setNewSubject] = useState('')
   const [editing, setEditing] = useState(null)
   const [message, setMessage] = useState('')
+ const loadSubjects = async () => {
+    const res = await fetch('http://localhost:5000/subjects');
+    setSubjects(await res.json());
+};
 
-  function addSubject() {
-    if (!newSubject.trim()) {
-      setMessage('Please enter a subject name!')
-      return
-    }
+useEffect(() => {
+    loadSubjects();
+}, []);
 
-    setSubjects([...subjects, {
-      id: Date.now(),
-      name: newSubject.trim(),
-      progress: 0
-    }])
+  const addSubject = async () => {
+    if (!newSubject.trim()) return;
 
-    setNewSubject('')
-    setMessage('Subject added successfully!')
-  }
+    await fetch('http://localhost:5000/subjects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: newSubject })
+    });
 
-  function updateSubject(id, changes) {
-    setSubjects(subjects.map(subject =>
-      subject.id === id
-        ? { ...subject, ...changes }
-        : subject
-    ))
-  }
+    setNewSubject('');
+    setMessage('Subject added successfully!');
+    loadSubjects();
+};
 
-  function deleteSubject(id) {
-    setSubjects(subjects.filter(subject => subject.id !== id))
-    setMessage('Subject deleted successfully!')
-  }
+  const updateSubject = async (id, changes) => {
+    await fetch(`http://localhost:5000/subjects/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ progress: changes.progress })
+    });
+
+    loadSubjects();
+};
+
+  const deleteSubject = async (id) => {
+    await fetch(`http://localhost:5000/subjects/${id}`, {
+        method: 'DELETE'
+    });
+
+    loadSubjects();
+};
 
   const overallProgress = subjects.length === 0
     ? 0
@@ -130,7 +144,6 @@ function SubjectSection() {
         </div>
       ))}
     </div>
-  )
+  );
 }
-
 export default SubjectSection
