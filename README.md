@@ -54,5 +54,14 @@ Create a `.env` file inside Backend with your MySQL password:
 
 `DB_PASSWORD=your_mysql_password`
 
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /subjects | Get all subjects |
+| POST | /subjects | Add a subject |
+| PUT | /subjects/:id | Update subject progress |
+| DELETE | /subjects/:id | Delete a subject |
+
 ## Author
 Nivedya T Prakash

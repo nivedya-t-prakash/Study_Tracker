@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS study_tracker;
+
+USE study_tracker;
+
+CREATE TABLE IF NOT EXISTS subjects (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    progress INT DEFAULT 0
+);
