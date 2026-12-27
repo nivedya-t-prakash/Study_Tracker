@@ -11,7 +11,7 @@ app.get('/', (req, res) => {
     res.send('Study Tracker Backend is running!');
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 const db = require('./db');
 app.get('/subjects', (req, res) => {
