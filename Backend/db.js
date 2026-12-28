@@ -2,11 +2,12 @@ require('dotenv').config();
 const mysql = require('mysql2');
 
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD,
-    database: 'study_tracker',
-    allowPublicKeyRetrieval: true
+    database: process.env.DB_NAME || 'study_tracker',
+    ssl: process.env.DB_HOST ? { rejectUnauthorized: true } : undefined
 });
 
 db.connect((err) => {
