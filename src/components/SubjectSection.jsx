@@ -7,9 +7,10 @@ function SubjectSection() {
 })
   const [newSubject, setNewSubject] = useState('')
   const [editing, setEditing] = useState(null)
+  const [editName, setEditName] = useState('')
   const [message, setMessage] = useState('')
  const loadSubjects = async () => {
-    const res = await fetch('http://localhost:5000/subjects');
+    const res = await fetch('https://study-tracker-ua6o.onrender.com/subjects');
     setSubjects(await res.json());
 };
 
@@ -20,7 +21,7 @@ useEffect(() => {
   const addSubject = async () => {
     if (!newSubject.trim()) return;
 
-    await fetch('http://localhost:5000/subjects', {
+    await fetch('https://study-tracker-ua6o.onrender.com/subjects', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: newSubject })
@@ -32,17 +33,17 @@ useEffect(() => {
 };
 
   const updateSubject = async (id, changes) => {
-    await fetch(`http://localhost:5000/subjects/${id}`, {
+    await fetch(`https://study-tracker-ua6o.onrender.com/subjects/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ progress: changes.progress })
+        body: JSON.stringify(changes)
     });
 
     loadSubjects();
 };
 
   const deleteSubject = async (id) => {
-    await fetch(`http://localhost:5000/subjects/${id}`, {
+    await fetch(`https://study-tracker-ua6o.onrender.com/subjects/${id}`, {
         method: 'DELETE'
     });
 
@@ -90,28 +91,31 @@ useEffect(() => {
         <div className="subject-card" key={subject.id}>
 
           {editing === subject.id ? (
-            <input
-              value={subject.name}
-              onChange={(e) =>
-                updateSubject(subject.id, {
-                  name: e.target.value
-                })
-              }
-            />
-          ) : (
-            <h3>{subject.name}</h3>
-          )}
+    <input
+      value={editName}
+      onChange={(e) => setEditName(e.target.value)}
+    />
+) : (
+    <h3>{subject.name}</h3>
+)}
 
           <div className="subject-actions">
             {editing === subject.id ? (
-              <button onClick={() => setEditing(null)}>
-                Done
-              </button>
-            ) : (
-              <button onClick={() => setEditing(subject.id)}>
-                Edit
-              </button>
-            )}
+    <button onClick={() => {
+      if (!editName.trim()) return;
+      updateSubject(subject.id, { name: editName });
+      setEditing(null);
+    }}>
+      Done
+    </button>
+) : (
+    <button onClick={() => {
+      setEditName(subject.name);
+      setEditing(subject.id);
+    }}>
+      Edit
+    </button>
+)}
 
             <button onClick={() => deleteSubject(subject.id)}>
               Delete

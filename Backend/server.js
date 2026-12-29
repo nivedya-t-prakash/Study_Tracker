@@ -1,4 +1,3 @@
-require('./db');
 const express = require('express');
 const cors = require('cors');
 
@@ -35,17 +34,54 @@ app.post('/subjects', (req, res) => {
 });
 
 app.put('/subjects/:id', (req, res) => {
-    const { progress } = req.body;
+    const { name, progress } = req.body;
+    const id = Number(req.params.id);
 
-    if (progress < 0 || progress > 100 || progress === undefined) {
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).send('Invalid subject ID');
+    }
+
+    if (name === undefined && progress === undefined) {
+        return res.status(400).send('Nothing to update');
+    }
+
+    if (name !== undefined && (typeof name !== 'string' || !name.trim())) {
+        return res.status(400).send('Subject name cannot be empty');
+    }
+
+    if (progress !== undefined &&
+        (!Number.isInteger(progress) || progress < 0 || progress > 100)) {
         return res.status(400).send('Progress must be between 0 and 100');
     }
 
-    db.query('UPDATE subjects SET progress=? WHERE id=?',
-    [progress, req.params.id], (err) => {
-        if (err) return res.status(500).send('Database error');
-        res.send('Subject updated!');
-    });
+    const updates = [];
+    const values = [];
+
+    if (name !== undefined) {
+        updates.push('name = ?');
+        values.push(name.trim());
+    }
+
+    if (progress !== undefined) {
+        updates.push('progress = ?');
+        values.push(progress);
+    }
+
+    values.push(id);
+
+    db.query(
+        `UPDATE subjects SET ${updates.join(', ')} WHERE id = ?`,
+        values,
+        (err, result) => {
+            if (err) return res.status(500).send('Database error');
+
+            if (result.affectedRows === 0) {
+                return res.status(404).send('Subject not found');
+            }
+
+            res.status(200).send('Subject updated!');
+        }
+    );
 });
 
 app.delete('/subjects/:id', (req, res) => {
