@@ -7,7 +7,10 @@ const db = mysql.createConnection({
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'study_tracker',
-    ssl: process.env.DB_HOST ? { rejectUnauthorized: true } : undefined
+    ssl: process.env.DB_HOST ? {
+    ca: require('fs').readFileSync(__dirname + '/ca.pem'),
+    rejectUnauthorized: true
+} : undefined
 });
 
 db.connect((err) => {
